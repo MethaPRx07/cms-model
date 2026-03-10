@@ -1,0 +1,49 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO post_translations (post_id, language_code, title, content)\n            VALUES ($1, $2, $3, $4)\n            ON CONFLICT (post_id, language_code) \n            DO UPDATE SET title = EXCLUDED.title, content = EXCLUDED.content\n            RETURNING id, post_id, language_code, title, content\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "post_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "language_code",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "title",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "content",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Varchar",
+        "Varchar",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "360f9a8f4c4ac07148e9fa881cfccf03f17451574f673110ab2b4102c8348a6c"
+}
